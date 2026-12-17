@@ -10,5 +10,11 @@
 	ci = commit
 	st = status
 	last = log -1 HEAD
+	ls = log --pretty=format:\"%C(yellow)%h%Cred%d\\\\ %Creset%s%Cblue\\\\ [%cN]%Creset %ad\" --decorate --date=short
 [pull]
 	ff = only
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+# Machine- or job-specific settings (for example a work email) that don't belong in this public repo
+[include]
+	path = ~/.gitconfig.local
