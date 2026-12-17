@@ -58,7 +58,6 @@ brew "tldr"
 brew "certbot" # Generate certs with lets encrypt
 brew "nmap"
 brew "asdf"
-brew "terraform"
 brew "tfenv" # version manager for terraform
 brew 'terraform-ls' # terraform language server
 brew "gh" # github cli, useful for claude code reviews
@@ -92,7 +91,6 @@ brew "doctl"
 
 # Elixer
 brew "autoconf"
-brew "openssl@1.1"
 brew "wxwidgets"
 brew "libxslt"
 brew "fop"
