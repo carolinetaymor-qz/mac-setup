@@ -23,7 +23,7 @@ create_required_directories() {
     local directories=(
         "$HOME/.claude/custom-snippets"
         "$HOME/.claude/context"
-        "$HOME/.claude/context/reference-docs"
+        "$HOME/Documents/reference-docs"
         "$HOME/.claude/context/preferences"
         "$HOME/.claude/skills"
     )
@@ -104,8 +104,6 @@ symlink_preferences() {
     done
 }
 
-<<<<<<< HEAD
-=======
 symlink_skills() {
     local dotfiles_claude_dir="$1"
     local source_skills_dir="$dotfiles_claude_dir/skills"
@@ -126,7 +124,20 @@ symlink_skills() {
     done
 }
 
->>>>>>> 2bc28bb6d1d387013755edb33725a17d06a9ee42
+symlink_rules_directory() {
+    local dotfiles_claude_dir="$1"
+    local source_rules_dir="$dotfiles_claude_dir/rules"
+
+    if [ ! -d "$source_rules_dir" ]; then
+        echo "Warning: $source_rules_dir not found. Skipping rules."
+        return
+    fi
+
+    echo "Symlinking general rules..."
+    mkdir -p "$HOME/.claude/rules"
+    create_symlink_if_needed "$source_rules_dir" "$HOME/.claude/rules/general"
+}
+
 main() {
     ensure_claude_directory_initialized
 
@@ -143,10 +154,8 @@ main() {
     symlink_custom_snippets "$dotfiles_claude_dir"
     symlink_claude_md "$dotfiles_claude_dir"
     symlink_preferences "$dotfiles_claude_dir"
-<<<<<<< HEAD
-=======
     symlink_skills "$dotfiles_claude_dir"
->>>>>>> 2bc28bb6d1d387013755edb33725a17d06a9ee42
+    symlink_rules_directory "$dotfiles_claude_dir"
 
     echo "Done!"
 }
