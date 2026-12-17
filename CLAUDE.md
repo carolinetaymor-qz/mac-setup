@@ -25,7 +25,6 @@ This is a personal macOS development environment setup repository that automates
 4. **dotfiles/**: Configuration files
    - zshrc: Shell configuration with paths, history settings, aliases, and tool initialization
    - gitconfig: Git configuration with aliases and settings
-   - gitmessage: Git commit message template (includes PLATFORM ticket placeholder)
 
 5. **manual_scripts/**: Manual setup tasks
    - publish-gitconfig: Copies dotfiles/gitconfig to ~/.gitconfig
@@ -59,39 +58,16 @@ This is a personal macOS development environment setup repository that automates
 - `manual_scripts/save-gitconfig` - Save current ~/.gitconfig back to dotfiles/gitconfig for version control
 
 
-### Issue Tracking with Beads
-This repository uses Beads for AI-native issue tracking:
-```bash
-# Create new issue
-bd create "Issue description"
-
-# List all issues
-bd list
-
-# View issue details
-bd show <issue-id>
-
-# Update issue status
-bd update <issue-id> --status in_progress
-bd update <issue-id> --status done
-
-# Sync issues with remote
-bd sync
-```
-
 ## Git Workflow
 
 ### Custom Commit Aliases
-- `gcpl()`: Quick commit with PLATFORM ticket number
-  - Usage: `gcpl "commit message" 1234`
-  - Generates: `commit message\n\n[PLATFORM-1234]`
 - Standard alias: `gcm` = `git commit -m`
 
 ### Git Configuration
 - Default branch: `main`
 - Pull strategy: fast-forward only
 - Editor: nvim
-- Commit template: Uses dotfiles/gitmessage with PLATFORM ticket placeholder
+- Local overrides: `~/.gitconfig.local` is included if present, and `~/.zshrc.local` is sourced if present. Keep job-specific settings there, not in this repo.
 
 ## Key Development Tools
 
@@ -107,7 +83,7 @@ bd sync
 ### Installed Tools (Brewfile)
 - **Development**: nvim, tmux, git-crypt, just (task runner)
 - **Languages**: go, python3, npm, asdf, tfenv
-- **k8s**: minikube, kubectl, kubectx, kustomize, helm, k9s, kubectl-argo-rollouts
+- **k8s**: minikube, kubectl, kubectx, kustomize, helm, k9s
 - **Cloud**: awscli, gcloud-cli, doctl
 - **Databases**: mysql, libpq
 - **Search/Find**: ripgrep, fd, the_silver_searcher (ag)
