@@ -1,5 +1,5 @@
 # Taps
-tap "steveyegge/beads"
+tap "superbrothers/zsh-kubectl-prompt"
 
 # used by luanvim
 brew "npm"
@@ -16,7 +16,6 @@ cask "slack"
 
 # LLM management
 cask "claude-code"
-brew "bd"
 
 # Window shifter
 cask "rectangle"
@@ -41,6 +40,12 @@ brew "shellcheck"
 
 # Has tools like sha256sum, others
 brew "coreutils"
+# Network tools
+brew "telnet"
+brew "netcat"
+brew "mtr"
+brew "wget"
+brew "curl"
 #useful json processor
 brew "jq"
 # useful yaml processor wrapper on jq
@@ -54,6 +59,9 @@ brew "certbot" # Generate certs with lets encrypt
 brew "nmap"
 brew "asdf"
 brew "terraform"
+brew "tfenv" # version manager for terraform
+brew 'terraform-ls' # terraform language server
+brew "gh" # github cli, useful for claude code reviews
 
 
 # Git Project management
@@ -92,7 +100,11 @@ brew "fop"
 
 # k8s
 brew "minikube"
+brew "kubectl"
+brew "kubectx"
 brew "kustomize"
+brew "k9s" # k8s management command line interface
+brew "zsh-kubectl-prompt"
 
 brew "gpg"
 brew "git-crypt"
@@ -101,7 +113,7 @@ brew "libpq" # Postgres tools library
 brew "libidn" # Needed to build extensions for mastodon
 
 # GCP
-cask "google-cloud-sdk"
+cask "gcloud-cli"
 
 # AWS
 brew "awscli"
@@ -111,8 +123,13 @@ brew "mysql"
 
 #Short term use
 brew "yt-dlp"
-brew "gh" # to find repository owner id
 
 # Python dev
 brew "pyenv"
 brew "typos-cli"
+
+# Go
+brew "go"
+
+# Fun markdown reader
+brew 'glow'
