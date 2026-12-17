@@ -1,3 +1,5 @@
-# Checking beads in is causing merge conflict nightmares
-.beads/
-.beads/**
+# Local-only; conventionally holds secrets even though ours doesn't
+.env
+
+# Reference docs are populated locally, never committed
+dotfiles/claude/context/reference-docs/
