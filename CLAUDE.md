@@ -78,7 +78,7 @@ This is a personal macOS development environment setup repository that automates
 - **pyenv**: Python version manager
 - **GOPATH**: Set to `$HOME/go`
 - **krew**: kubectl plugin manager (added to PATH)
-- **gcloud**: Google Cloud SDK with completion
+- **gcloud**: `glcoud` and `glcloud` typo aliases
 
 ### Installed Tools (Brewfile)
 - **Development**: nvim, tmux, git-crypt, just (task runner)
