@@ -21,7 +21,7 @@ zstyle :prompt:pure:git:stash show yes
 prompt pure
 
 # Use z
-. $(brew --prefix)/etc/profile.d/z.sh
+[ -f "$(brew --prefix)/etc/profile.d/z.sh" ] && . "$(brew --prefix)/etc/profile.d/z.sh"
 
 # zsh's default history is very small, so we make it bigger
 export SAVEHIST=100000 # Number of commands stored in history file
@@ -55,17 +55,20 @@ alias gcm='git commit -m'
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
 export PATH="$HOME/.pyenv/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
-if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
+if command -v pyenv > /dev/null; then
+  eval "$(pyenv init --path)"
+  eval "$(pyenv init -)"
+fi
 if [ -f ~/.ngrok/auth ]; then
   source ~/.ngrok/auth
 fi
 
 #Set up zsh-kubectl-prompt
 autoload -U colors; colors
-source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
-RPROMPT='%{$fg[blue]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
+if [ -f /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh ]; then
+  source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
+  RPROMPT='%{$fg[blue]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
+fi
 
 # Antigravity CLI
 export PATH="$HOME/.local/bin:$PATH"
