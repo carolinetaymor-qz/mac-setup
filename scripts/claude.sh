@@ -21,7 +21,6 @@ get_dotfiles_claude_directory() {
 
 create_required_directories() {
     local directories=(
-        "$HOME/.claude/custom-snippets"
         "$HOME/.claude/context"
         "$HOME/Documents/reference-docs"
         "$HOME/.claude/context/preferences"
@@ -48,27 +47,6 @@ create_symlink_if_needed() {
         ln -s "$source_item" "$target_path"
         echo "Created symlink: $target_path -> $source_item"
     fi
-}
-
-symlink_custom_snippets() {
-    local dotfiles_claude_dir="$1"
-    local source_snippets_dir="$dotfiles_claude_dir/custom-snippets"
-    local target_snippets_dir="$HOME/.claude/custom-snippets"
-
-    if [ ! -d "$source_snippets_dir" ]; then
-        echo "Warning: $source_snippets_dir not found. Skipping custom snippets."
-        return
-    fi
-
-    echo "Symlinking custom snippets..."
-    for snippet_file in "$source_snippets_dir"/*; do
-        [ -e "$snippet_file" ] || continue
-        [ -f "$snippet_file" ] || continue
-
-        local filename
-        filename=$(basename "$snippet_file")
-        create_symlink_if_needed "$snippet_file" "$target_snippets_dir/$filename"
-    done
 }
 
 symlink_claude_md() {
@@ -151,7 +129,6 @@ main() {
         exit 1
     fi
 
-    symlink_custom_snippets "$dotfiles_claude_dir"
     symlink_claude_md "$dotfiles_claude_dir"
     symlink_preferences "$dotfiles_claude_dir"
     symlink_skills "$dotfiles_claude_dir"
